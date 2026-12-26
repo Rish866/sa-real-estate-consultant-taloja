@@ -2,52 +2,69 @@
 <title>S A Real Estate Consultant — Taloja, Navi Mumbai</title>
 <meta name="description" content="Buy, sell and rent property in Taloja, Kharghar, Kalamboli, Kamothe and Panvel with S A Real Estate Consultant. Interactive home explorer preview.">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#0b1220;color:#f4f1ea}h1,h2{font-family:Georgia,serif;font-weight:500}
-header{position:fixed;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:16px 5vw;background:rgba(11,18,32,.75);backdrop-filter:blur(14px);z-index:9}
-.logo{letter-spacing:.18em;font-size:13px}.logo b{color:#d8b36a}button{cursor:pointer;border:1px solid #d8b36a;background:transparent;color:#f4f1ea;padding:9px 16px;border-radius:99px}
-.hero{min-height:100svh;padding:130px 5vw 60px;background:radial-gradient(900px 500px at 80% 10%,#274b6d,transparent),linear-gradient(#0b1220,#101d33)}
-.hero h1{font-size:clamp(44px,8vw,96px);line-height:.98;max-width:900px;margin:20px 0}.gold{color:#d8b36a}.sub{max-width:620px;color:#cfd6df;font-size:18px;line-height:1.6}
-.cta{display:inline-block;margin:24px 12px 0 0;padding:15px 26px;border-radius:99px;background:#d8b36a;color:#14100a;text-decoration:none;font-weight:700}.cta.ghost{background:transparent;color:#f4f1ea;border:1px solid #8fa3b8}
-section{padding:80px 5vw}h2{font-size:clamp(34px,5vw,58px);margin:0 0 14px}.note{color:#aeb9c6;max-width:720px;line-height:1.6}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#0b1220;color:#f4f1ea;overflow-x:hidden}h1,h2{font-family:Georgia,serif;font-weight:500}
+header{position:fixed;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:16px 5vw;background:rgba(11,18,32,.72);backdrop-filter:blur(16px);z-index:20;border-bottom:1px solid rgba(216,179,106,.18)}
+.logo{letter-spacing:.18em;font-size:13px}.logo b{color:#d8b36a}button{cursor:pointer;border:1px solid #d8b36a;background:transparent;color:#f4f1ea;padding:9px 16px;border-radius:99px;transition:.25s}button:hover{transform:translateY(-2px);background:rgba(216,179,106,.15)}
+.hero{position:relative;min-height:100svh;padding:140px 5vw 90px;background:radial-gradient(900px 520px at 82% 8%,rgba(39,75,109,.9),transparent),radial-gradient(700px 420px at 8% 90%,rgba(216,179,106,.16),transparent),linear-gradient(#0b1220,#101d33);overflow:hidden}
+#particles{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.85}
+.blob{position:absolute;border-radius:50%;filter:blur(50px);pointer-events:none;animation:float 9s ease-in-out infinite}
+.blob.a{width:340px;height:340px;background:rgba(216,179,106,.22);right:-70px;top:110px}.blob.b{width:260px;height:260px;background:rgba(64,145,160,.28);left:-60px;bottom:120px;animation-delay:-4s}
+@keyframes float{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-26px) scale(1.06)}}
+.hero-inner{position:relative;z-index:2}.hero h1{font-size:clamp(44px,8vw,96px);line-height:.98;max-width:920px;margin:20px 0}.gold{color:#d8b36a;letter-spacing:.14em}.sub{max-width:620px;color:#cfd6df;font-size:18px;line-height:1.65}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}.reveal.in{opacity:1;transform:none}
+.cta{display:inline-block;margin:24px 12px 0 0;padding:15px 26px;border-radius:99px;background:#d8b36a;color:#14100a;text-decoration:none;font-weight:700;transition:.25s;box-shadow:0 10px 30px rgba(216,179,106,.25)}.cta:hover{transform:translateY(-3px) scale(1.02)}.cta.ghost{background:transparent;color:#f4f1ea;border:1px solid #8fa3b8;box-shadow:none}
+.waves{position:absolute;left:0;right:0;bottom:-2px;width:100%;height:170px;pointer-events:none;z-index:1}
+.marquee{overflow:hidden;border-block:1px solid rgba(216,179,106,.25);background:#0e1a2e;padding:14px 0;white-space:nowrap}.marquee div{display:inline-block;animation:scroll 26s linear infinite;letter-spacing:.22em;font-size:13px;color:#d8b36a}
+@keyframes scroll{to{transform:translateX(-50%)}}
+section{padding:84px 5vw;position:relative}h2{font-size:clamp(34px,5vw,58px);margin:0 0 14px}.note{color:#aeb9c6;max-width:720px;line-height:1.65}
 .explorer{display:grid;grid-template-columns:1fr 1.2fr;gap:36px;align-items:start;margin-top:36px}
 .building{display:flex;flex-direction:column-reverse;gap:3px;background:linear-gradient(#16263f,#0e1829);padding:22px;border-radius:22px;border:1px solid #2b3d57}
 .floor{display:grid;grid-template-columns:44px 1fr;align-items:center;gap:12px;padding:7px 10px;border-radius:8px;border:1px solid transparent;background:rgba(255,255,255,.03);color:#cfd6df;text-align:left}
 .floor i{display:block;height:14px;border-radius:3px;background:repeating-linear-gradient(90deg,#f5c86e 0 14px,#23344c 14px 24px)}
 .floor.active{border-color:#d8b36a;background:rgba(216,179,106,.14);color:#fff}
-.view{border-radius:22px;overflow:hidden;border:1px solid #2b3d57;background:#101d33}
-.scene{height:380px;position:relative;transition:background 1s;background:linear-gradient(#8fc7e8,#f7d9a0 65%,#7d9b76)}
+.view{border-radius:22px;overflow:hidden;border:1px solid #2b3d57;background:#101d33}.scene{height:380px;position:relative;transition:background 1s;background:linear-gradient(#8fc7e8,#f7d9a0 65%,#7d9b76)}
 .sun{position:absolute;width:64px;height:64px;border-radius:50%;background:#fff3b0;box-shadow:0 0 60px #ffd76e;left:12%;top:55%;transition:all .3s}
 .hills{position:absolute;inset:auto 0 0;height:38%;background:linear-gradient(160deg,transparent 40%,#4d7258 41%),linear-gradient(200deg,transparent 55%,#38573f 56%)}
 .city{position:absolute;bottom:16%;left:0;right:0;height:90px;background:repeating-linear-gradient(90deg,#22344c 0 34px,transparent 34px 52px);opacity:.85}
 .viewbody{padding:24px}.viewbody h3{font-family:Georgia,serif;font-size:30px;margin:0 0 8px}
 input[type=range]{width:100%;accent-color:#d8b36a}.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0}.tabs button.active{background:#d8b36a;color:#14100a;font-weight:700}
 .plan{display:grid;grid-template-columns:1.2fr 1fr;gap:36px;align-items:center}.plan svg{width:100%;background:#f7f2e7;border-radius:20px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:34px}.card{background:#111e33;border:1px solid #2b3d57;border-radius:20px;padding:26px}.card h3{font-family:Georgia,serif;font-size:24px}
-footer{padding:60px 5vw 110px;background:#08101d;color:#aeb9c6;line-height:1.8}.sticky{position:fixed;left:14px;right:14px;bottom:14px;display:none;gap:10px;z-index:9}.sticky a{flex:1;text-align:center;padding:15px;border-radius:99px;text-decoration:none;font-weight:800;background:#d8b36a;color:#14100a}.sticky a:last-child{background:#25d366}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:34px}
+.card{background:linear-gradient(160deg,#13223c,#0e1a2e);border:1px solid #2b3d57;border-radius:20px;padding:26px;transition:.35s;position:relative;overflow:hidden}
+.card:before{content:"";position:absolute;inset:-40% -40% auto auto;width:160px;height:160px;border-radius:50%;background:rgba(216,179,106,.14);filter:blur(30px)}
+.card:hover{transform:translateY(-8px);border-color:#d8b36a;box-shadow:0 24px 50px rgba(0,0,0,.35)}.card h3{font-family:Georgia,serif;font-size:24px}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}.chip{border:1px solid rgba(216,179,106,.45);border-radius:99px;padding:9px 16px;color:#e8dfc9;background:rgba(255,255,255,.04)}
+footer{padding:64px 5vw 120px;background:#08101d;color:#aeb9c6;line-height:1.85;position:relative;overflow:hidden}
+.sticky{position:fixed;left:14px;right:14px;bottom:14px;display:none;gap:10px;z-index:20}.sticky a{flex:1;text-align:center;padding:15px;border-radius:99px;text-decoration:none;font-weight:800;background:#d8b36a;color:#14100a}.sticky a:last-child{background:#25d366}
 @media(max-width:820px){.explorer,.plan{grid-template-columns:1fr}.sticky{display:flex}.scene{height:300px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style></head><body>
 <header><div class="logo">S A <b>REAL ESTATE</b> CONSULTANT · TALOJA</div><button id="lang">हिन्दी</button></header>
-<div class="hero"><p class="gold" data-en="TALOJA · KHARGHAR · KALAMBOLI · KAMOTHE · PANVEL" data-hi="तलोजा · खारघर · कलंबोली · कामोठे · पनवेल"></p>
-<h1 data-en="Find your floor. Feel the view. Choose your home." data-hi="अपनी मंज़िल चुनिए। नज़ारा देखिए। अपना घर चुनिए।"></h1>
-<p class="sub" data-en="Buy, sell and rent homes, shops and plots across Taloja and Navi Mumbai — with local guidance from S A Real Estate Consultant." data-hi="तलोजा और नवी मुंबई में घर, दुकान और प्लॉट खरीदिए, बेचिए और किराए पर लीजिए — एस ए रियल एस्टेट कंसल्टेंट के स्थानीय मार्गदर्शन के साथ।"></p>
-<a class="cta" href="https://wa.me/919819684568" data-en="WhatsApp us" data-hi="व्हाट्सएप करें"></a><a class="cta ghost" href="tel:+919819684568" data-en="Call 98196 84568" data-hi="कॉल करें 98196 84568"></a></div>
+<div class="hero"><canvas id="particles" aria-hidden="true"></canvas><div class="blob a"></div><div class="blob b"></div>
+<div class="hero-inner"><p class="gold reveal" data-en="TALOJA · KHARGHAR · KALAMBOLI · KAMOTHE · PANVEL" data-hi="तलोजा · खारघर · कलंबोली · कामोठे · पनवेल"></p>
+<h1 class="reveal" data-en="Find your floor. Feel the view. Choose your home." data-hi="अपनी मंज़िल चुनिए। नज़ारा देखिए। अपना घर चुनिए।"></h1>
+<p class="sub reveal" data-en="Buy, sell and rent homes, shops and plots across Taloja and Navi Mumbai — with local guidance from S A Real Estate Consultant." data-hi="तलोजा और नवी मुंबई में घर, दुकान और प्लॉट खरीदिए, बेचिए और किराए पर लीजिए — एस ए रियल एस्टेट कंसल्टेंट के स्थानीय मार्गदर्शन के साथ।"></p>
+<div class="reveal"><a class="cta" href="https://wa.me/919819684568" data-en="WhatsApp us" data-hi="व्हाट्सएप करें"></a><a class="cta ghost" href="tel:+919819684568" data-en="Call 98196 84568" data-hi="कॉल करें 98196 84568"></a></div>
+<div class="chips reveal"><span class="chip" data-en="Flats" data-hi="फ्लैट"></span><span class="chip" data-en="Shops & offices" data-hi="दुकान और ऑफिस"></span><span class="chip" data-en="Rentals" data-hi="किराया"></span><span class="chip" data-en="Plots & land" data-hi="प्लॉट और ज़मीन"></span></div></div>
+<svg class="waves" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true"><path d="M0,120 C240,60 420,180 720,120 C1020,60 1200,170 1440,100 L1440,220 L0,220 Z" fill="rgba(216,179,106,.14)"/><path d="M0,160 C260,100 480,210 780,150 C1080,95 1240,190 1440,140 L1440,220 L0,220 Z" fill="rgba(64,145,160,.20)"/><path d="M0,195 C300,150 560,225 900,180 C1180,145 1320,205 1440,180 L1440,220 L0,220 Z" fill="#0b1220"/></svg></div>
+<div class="marquee" aria-hidden="true"><div>TALOJA ✦ KHARGHAR ✦ KALAMBOLI ✦ KAMOTHE ✦ PANVEL ✦ NAVI MUMBAI ✦ TALOJA ✦ KHARGHAR ✦ KALAMBOLI ✦ KAMOTHE ✦ PANVEL ✦ NAVI MUMBAI ✦&nbsp;</div></div>
 
-<section><h2 data-en="Interactive building explorer" data-hi="इंटरैक्टिव बिल्डिंग एक्सप्लोरर"></h2>
-<p class="note" data-en="Illustrative demo experience — tap any floor to preview how height changes the outlook, then move the sun through the day. This is not a specific project, flat or price." data-hi="यह एक उदाहरण अनुभव है — किसी भी मंज़िल पर टैप करके ऊँचाई के साथ नज़ारा देखें, फिर दिन भर सूरज घुमाएँ। यह किसी विशेष प्रोजेक्ट, फ्लैट या कीमत का दावा नहीं है।"></p>
-<div class="explorer"><div class="building" id="building" aria-label="Floor selector"></div>
-<div class="view"><div class="scene" id="scene"><div class="sun" id="sun"></div><div class="city"></div><div class="hills"></div></div>
+<section><h2 class="reveal" data-en="Interactive building explorer" data-hi="इंटरैक्टिव बिल्डिंग एक्सप्लोरर"></h2>
+<p class="note reveal" data-en="Illustrative demo experience — tap any floor to preview how height changes the outlook, then move the sun through the day. This is not a specific project, flat or price." data-hi="यह एक उदाहरण अनुभव है — किसी भी मंज़िल पर टैप करके ऊँचाई के साथ नज़ारा देखें, फिर दिन भर सूरज घुमाएँ। यह किसी विशेष प्रोजेक्ट, फ्लैट या कीमत का दावा नहीं है।"></p>
+<div class="explorer"><div class="building reveal" id="building" aria-label="Floor selector"></div>
+<div class="view reveal"><div class="scene" id="scene"><div class="sun" id="sun"></div><div class="city"></div><div class="hills"></div></div>
 <div class="viewbody"><h3 id="viewTitle"></h3><p class="note" id="viewText"></p>
 <label data-en="Sun through the day" data-hi="दिन भर का सूरज"></label><input type="range" id="sunRange" min="6" max="19" step="0.25" value="10"><p class="note" id="sunText"></p></div></div></div></section>
 
-<section><h2 data-en="Flat layout explorer" data-hi="फ्लैट लेआउट एक्सप्लोरर"></h2>
-<p class="note" data-en="Illustrative layouts to help you picture space. Actual availability, carpet area and price are confirmed only on enquiry." data-hi="जगह की कल्पना के लिए उदाहरण लेआउट। वास्तविक उपलब्धता, कार्पेट एरिया और कीमत केवल पूछताछ पर पुष्ट होगी।"></p>
+<section><h2 class="reveal" data-en="Flat layout explorer" data-hi="फ्लैट लेआउट एक्सप्लोरर"></h2>
+<p class="note reveal" data-en="Illustrative layouts to help you picture space. Actual availability, carpet area and price are confirmed only on enquiry." data-hi="जगह की कल्पना के लिए उदाहरण लेआउट। वास्तविक उपलब्धता, कार्पेट एरिया और कीमत केवल पूछताछ पर पुष्ट होगी।"></p>
 <div class="tabs" id="tabs"></div><div class="plan"><svg id="planSvg" viewBox="0 0 520 360" role="img" aria-label="Illustrative flat layout"></svg><div><h3 id="planTitle" style="font-family:Georgia,serif;font-size:32px"></h3><p class="note" id="planText"></p><a class="cta" href="https://wa.me/919819684568" data-en="Ask what is available" data-hi="उपलब्ध विकल्प पूछें"></a></div></div></section>
 
-<section><h2 data-en="How we help" data-hi="हम कैसे मदद करते हैं"></h2><div class="cards">
-<div class="card"><h3 data-en="Buy & sell" data-hi="खरीदें और बेचें"></h3><p class="note" data-en="Flats, shops, offices and investment property guidance." data-hi="फ्लैट, दुकान, ऑफिस और निवेश संपत्ति पर मार्गदर्शन।"></p></div>
-<div class="card"><h3 data-en="Rentals" data-hi="किराया"></h3><p class="note" data-en="Homes and commercial spaces for rent." data-hi="किराए के लिए घर और व्यावसायिक जगह।"></p></div>
-<div class="card"><h3 data-en="Plots & land" data-hi="प्लॉट और ज़मीन"></h3><p class="note" data-en="MIDC plot and land deal assistance." data-hi="एमआईडीसी प्लॉट और ज़मीन सौदों में सहायता।"></p></div>
-<div class="card"><h3 data-en="Consultation" data-hi="परामर्श"></h3><p class="note" data-en="Site visits, documentation and negotiation guidance." data-hi="साइट विज़िट, दस्तावेज़ और बातचीत में मार्गदर्शन।"></p></div></div></section>
+<section><h2 class="reveal" data-en="How we help" data-hi="हम कैसे मदद करते हैं"></h2><div class="cards">
+<div class="card reveal"><h3 data-en="Buy & sell" data-hi="खरीदें और बेचें"></h3><p class="note" data-en="Flats, shops, offices and investment property guidance." data-hi="फ्लैट, दुकान, ऑफिस और निवेश संपत्ति पर मार्गदर्शन।"></p></div>
+<div class="card reveal"><h3 data-en="Rentals" data-hi="किराया"></h3><p class="note" data-en="Homes and commercial spaces for rent." data-hi="किराए के लिए घर और व्यावसायिक जगह।"></p></div>
+<div class="card reveal"><h3 data-en="Plots & land" data-hi="प्लॉट और ज़मीन"></h3><p class="note" data-en="MIDC plot and land deal assistance." data-hi="एमआईडीसी प्लॉट और ज़मीन सौदों में सहायता।"></p></div>
+<div class="card reveal"><h3 data-en="Consultation" data-hi="परामर्श"></h3><p class="note" data-en="Site visits, documentation and negotiation guidance." data-hi="साइट विज़िट, दस्तावेज़ और बातचीत में मार्गदर्शन।"></p></div></div></section>
 
 <footer><b style="color:#fff">S A Real Estate Consultant</b><br>
 <span data-en="Proprietor: Afsar Hussain" data-hi="प्रोप्राइटर: अफ़सर हुसैन"></span><br>
@@ -80,4 +97,15 @@ document.getElementById('planSvg').innerHTML=layouts[cur].map(r=>`<rect x="${r[1
 document.getElementById('planTitle').textContent=cur;document.getElementById('planText').textContent=T[lang].plans[cur]}
 function applyLang(){document.querySelectorAll('[data-en]').forEach(e=>e.textContent=e.dataset[lang]);document.getElementById('lang').textContent=lang==='en'?'हिन्दी':'English';document.documentElement.lang=lang==='en'?'en':'hi';render();plan()}
 document.getElementById('lang').onclick=()=>{lang=lang==='en'?'hi':'en';applyLang()};applyLang();
+// Motion-style original micro animations: reveal on scroll + gold particle field
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
+(function(){const c=document.getElementById('particles'),x=c.getContext('2d');let W,H,ps=[];
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function size(){W=c.width=c.offsetWidth;H=c.height=c.offsetHeight;
+ps=Array.from({length:Math.min(70,W/14)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2+.6,s:Math.random()*.35+.08,o:Math.random()*.6+.2}))}
+size();addEventListener('resize',size);
+(function tick(){x.clearRect(0,0,W,H);ps.forEach(p=>{x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fillStyle=`rgba(216,179,106,${p.o})`;x.fill();
+p.y-=p.s;p.x+=Math.sin(p.y/40)*.15;if(p.y<-4){p.y=H+4;p.x=Math.random()*W}});
+if(!reduced)requestAnimationFrame(tick)})()})();
 </script></body></html>
