@@ -1,0 +1,83 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>S A Real Estate Consultant — Taloja, Navi Mumbai</title>
+<meta name="description" content="Buy, sell and rent property in Taloja, Kharghar, Kalamboli, Kamothe and Panvel with S A Real Estate Consultant. Interactive home explorer preview.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#0b1220;color:#f4f1ea}h1,h2{font-family:Georgia,serif;font-weight:500}
+header{position:fixed;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:16px 5vw;background:rgba(11,18,32,.75);backdrop-filter:blur(14px);z-index:9}
+.logo{letter-spacing:.18em;font-size:13px}.logo b{color:#d8b36a}button{cursor:pointer;border:1px solid #d8b36a;background:transparent;color:#f4f1ea;padding:9px 16px;border-radius:99px}
+.hero{min-height:100svh;padding:130px 5vw 60px;background:radial-gradient(900px 500px at 80% 10%,#274b6d,transparent),linear-gradient(#0b1220,#101d33)}
+.hero h1{font-size:clamp(44px,8vw,96px);line-height:.98;max-width:900px;margin:20px 0}.gold{color:#d8b36a}.sub{max-width:620px;color:#cfd6df;font-size:18px;line-height:1.6}
+.cta{display:inline-block;margin:24px 12px 0 0;padding:15px 26px;border-radius:99px;background:#d8b36a;color:#14100a;text-decoration:none;font-weight:700}.cta.ghost{background:transparent;color:#f4f1ea;border:1px solid #8fa3b8}
+section{padding:80px 5vw}h2{font-size:clamp(34px,5vw,58px);margin:0 0 14px}.note{color:#aeb9c6;max-width:720px;line-height:1.6}
+.explorer{display:grid;grid-template-columns:1fr 1.2fr;gap:36px;align-items:start;margin-top:36px}
+.building{display:flex;flex-direction:column-reverse;gap:3px;background:linear-gradient(#16263f,#0e1829);padding:22px;border-radius:22px;border:1px solid #2b3d57}
+.floor{display:grid;grid-template-columns:44px 1fr;align-items:center;gap:12px;padding:7px 10px;border-radius:8px;border:1px solid transparent;background:rgba(255,255,255,.03);color:#cfd6df;text-align:left}
+.floor i{display:block;height:14px;border-radius:3px;background:repeating-linear-gradient(90deg,#f5c86e 0 14px,#23344c 14px 24px)}
+.floor.active{border-color:#d8b36a;background:rgba(216,179,106,.14);color:#fff}
+.view{border-radius:22px;overflow:hidden;border:1px solid #2b3d57;background:#101d33}
+.scene{height:380px;position:relative;transition:background 1s;background:linear-gradient(#8fc7e8,#f7d9a0 65%,#7d9b76)}
+.sun{position:absolute;width:64px;height:64px;border-radius:50%;background:#fff3b0;box-shadow:0 0 60px #ffd76e;left:12%;top:55%;transition:all .3s}
+.hills{position:absolute;inset:auto 0 0;height:38%;background:linear-gradient(160deg,transparent 40%,#4d7258 41%),linear-gradient(200deg,transparent 55%,#38573f 56%)}
+.city{position:absolute;bottom:16%;left:0;right:0;height:90px;background:repeating-linear-gradient(90deg,#22344c 0 34px,transparent 34px 52px);opacity:.85}
+.viewbody{padding:24px}.viewbody h3{font-family:Georgia,serif;font-size:30px;margin:0 0 8px}
+input[type=range]{width:100%;accent-color:#d8b36a}.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0}.tabs button.active{background:#d8b36a;color:#14100a;font-weight:700}
+.plan{display:grid;grid-template-columns:1.2fr 1fr;gap:36px;align-items:center}.plan svg{width:100%;background:#f7f2e7;border-radius:20px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:34px}.card{background:#111e33;border:1px solid #2b3d57;border-radius:20px;padding:26px}.card h3{font-family:Georgia,serif;font-size:24px}
+footer{padding:60px 5vw 110px;background:#08101d;color:#aeb9c6;line-height:1.8}.sticky{position:fixed;left:14px;right:14px;bottom:14px;display:none;gap:10px;z-index:9}.sticky a{flex:1;text-align:center;padding:15px;border-radius:99px;text-decoration:none;font-weight:800;background:#d8b36a;color:#14100a}.sticky a:last-child{background:#25d366}
+@media(max-width:820px){.explorer,.plan{grid-template-columns:1fr}.sticky{display:flex}.scene{height:300px}}
+</style></head><body>
+<header><div class="logo">S A <b>REAL ESTATE</b> CONSULTANT · TALOJA</div><button id="lang">हिन्दी</button></header>
+<div class="hero"><p class="gold" data-en="TALOJA · KHARGHAR · KALAMBOLI · KAMOTHE · PANVEL" data-hi="तलोजा · खारघर · कलंबोली · कामोठे · पनवेल"></p>
+<h1 data-en="Find your floor. Feel the view. Choose your home." data-hi="अपनी मंज़िल चुनिए। नज़ारा देखिए। अपना घर चुनिए।"></h1>
+<p class="sub" data-en="Buy, sell and rent homes, shops and plots across Taloja and Navi Mumbai — with local guidance from S A Real Estate Consultant." data-hi="तलोजा और नवी मुंबई में घर, दुकान और प्लॉट खरीदिए, बेचिए और किराए पर लीजिए — एस ए रियल एस्टेट कंसल्टेंट के स्थानीय मार्गदर्शन के साथ।"></p>
+<a class="cta" href="https://wa.me/919819684568" data-en="WhatsApp us" data-hi="व्हाट्सएप करें"></a><a class="cta ghost" href="tel:+919819684568" data-en="Call 98196 84568" data-hi="कॉल करें 98196 84568"></a></div>
+
+<section><h2 data-en="Interactive building explorer" data-hi="इंटरैक्टिव बिल्डिंग एक्सप्लोरर"></h2>
+<p class="note" data-en="Illustrative demo experience — tap any floor to preview how height changes the outlook, then move the sun through the day. This is not a specific project, flat or price." data-hi="यह एक उदाहरण अनुभव है — किसी भी मंज़िल पर टैप करके ऊँचाई के साथ नज़ारा देखें, फिर दिन भर सूरज घुमाएँ। यह किसी विशेष प्रोजेक्ट, फ्लैट या कीमत का दावा नहीं है।"></p>
+<div class="explorer"><div class="building" id="building" aria-label="Floor selector"></div>
+<div class="view"><div class="scene" id="scene"><div class="sun" id="sun"></div><div class="city"></div><div class="hills"></div></div>
+<div class="viewbody"><h3 id="viewTitle"></h3><p class="note" id="viewText"></p>
+<label data-en="Sun through the day" data-hi="दिन भर का सूरज"></label><input type="range" id="sunRange" min="6" max="19" step="0.25" value="10"><p class="note" id="sunText"></p></div></div></div></section>
+
+<section><h2 data-en="Flat layout explorer" data-hi="फ्लैट लेआउट एक्सप्लोरर"></h2>
+<p class="note" data-en="Illustrative layouts to help you picture space. Actual availability, carpet area and price are confirmed only on enquiry." data-hi="जगह की कल्पना के लिए उदाहरण लेआउट। वास्तविक उपलब्धता, कार्पेट एरिया और कीमत केवल पूछताछ पर पुष्ट होगी।"></p>
+<div class="tabs" id="tabs"></div><div class="plan"><svg id="planSvg" viewBox="0 0 520 360" role="img" aria-label="Illustrative flat layout"></svg><div><h3 id="planTitle" style="font-family:Georgia,serif;font-size:32px"></h3><p class="note" id="planText"></p><a class="cta" href="https://wa.me/919819684568" data-en="Ask what is available" data-hi="उपलब्ध विकल्प पूछें"></a></div></div></section>
+
+<section><h2 data-en="How we help" data-hi="हम कैसे मदद करते हैं"></h2><div class="cards">
+<div class="card"><h3 data-en="Buy & sell" data-hi="खरीदें और बेचें"></h3><p class="note" data-en="Flats, shops, offices and investment property guidance." data-hi="फ्लैट, दुकान, ऑफिस और निवेश संपत्ति पर मार्गदर्शन।"></p></div>
+<div class="card"><h3 data-en="Rentals" data-hi="किराया"></h3><p class="note" data-en="Homes and commercial spaces for rent." data-hi="किराए के लिए घर और व्यावसायिक जगह।"></p></div>
+<div class="card"><h3 data-en="Plots & land" data-hi="प्लॉट और ज़मीन"></h3><p class="note" data-en="MIDC plot and land deal assistance." data-hi="एमआईडीसी प्लॉट और ज़मीन सौदों में सहायता।"></p></div>
+<div class="card"><h3 data-en="Consultation" data-hi="परामर्श"></h3><p class="note" data-en="Site visits, documentation and negotiation guidance." data-hi="साइट विज़िट, दस्तावेज़ और बातचीत में मार्गदर्शन।"></p></div></div></section>
+
+<footer><b style="color:#fff">S A Real Estate Consultant</b><br>
+<span data-en="Proprietor: Afsar Hussain" data-hi="प्रोप्राइटर: अफ़सर हुसैन"></span><br>
+Shop No. 3, Safa Apartment, Plot No. 32, Sector 11, behind Elite Public School, Taloja Phase 1, Navi Mumbai — 410208<br>
+<a href="tel:+919819684568" style="color:#d8b36a">+91 98196 84568</a> · <a href="mailto:sarealestate1971@gmail.com" style="color:#d8b36a">sarealestate1971@gmail.com</a><br>
+<span data-en="Open daily 9:00 AM – 11:30 PM (public listing). Interactive visuals are illustrative demos, not a specific project. Please verify all property details before any transaction." data-hi="रोज़ सुबह 9:00 – रात 11:30 खुला (सार्वजनिक सूची)। इंटरैक्टिव दृश्य उदाहरण हैं, किसी विशेष प्रोजेक्ट के नहीं। किसी भी सौदे से पहले सभी विवरण स्वयं जाँचें।"></span></footer>
+<div class="sticky"><a href="tel:+919819684568" data-en="Call now" data-hi="अभी कॉल करें"></a><a href="https://wa.me/919819684568">WhatsApp</a></div>
+<script>
+let lang='en',floor=8;
+const T={en:{floor:f=>`Floor ${f} outlook`,low:'Closer to the street and everyday life — easy access, livelier surroundings.',mid:'A balanced height — open sky, neighbourhood views and calmer air.',high:'High above the city — wider horizons and evening light across Navi Mumbai.',sun:h=>`Time ${Math.floor(h)}:${String(Math.round((h%1)*60)).padStart(2,'0')} — see how light moves across the view.`,plans:{'1 BHK':'A compact illustrative 1 BHK: living, kitchen, one bedroom and bath.','2 BHK':'An illustrative family 2 BHK with two bedrooms and a balcony.','3 BHK':'A spacious illustrative 3 BHK with three bedrooms and dining space.'}},
+hi:{floor:f=>`मंज़िल ${f} का नज़ारा`,low:'सड़क और रोज़मर्रा की ज़िंदगी के करीब — आसान पहुँच, जीवंत माहौल।',mid:'संतुलित ऊँचाई — खुला आसमान, मोहल्ले का नज़ारा और शांत हवा।',high:'शहर से ऊँचा — चौड़ा क्षितिज और शाम की रोशनी।',sun:h=>`समय ${Math.floor(h)}:${String(Math.round((h%1)*60)).padStart(2,'0')} — देखें रोशनी कैसे बदलती है।`,plans:{'1 BHK':'उदाहरण 1 BHK: लिविंग, किचन, एक बेडरूम और बाथ।','2 BHK':'उदाहरण पारिवारिक 2 BHK, दो बेडरूम और बालकनी के साथ।','3 BHK':'उदाहरण विशाल 3 BHK, तीन बेडरूम और डाइनिंग के साथ।'}}};
+const b=document.getElementById('building');
+for(let f=1;f<=20;f++){let btn=document.createElement('button');btn.className='floor';btn.innerHTML=`<span>${f}</span><i></i>`;btn.onclick=()=>{floor=f;render()};b.appendChild(btn)}
+function render(){document.querySelectorAll('.floor').forEach((e,i)=>e.classList.toggle('active',i+1===floor));
+document.getElementById('viewTitle').textContent=T[lang].floor(floor);
+document.getElementById('viewText').textContent=floor<=5?T[lang].low:floor<=13?T[lang].mid:T[lang].high;
+document.querySelector('.hills').style.height=(46-floor)+'%';document.querySelector('.city').style.bottom=(8+floor*.7)+'%';sunMove()}
+function sunMove(){let h=+document.getElementById('sunRange').value,p=(h-6)/13;
+let sun=document.getElementById('sun');sun.style.left=(8+p*80)+'%';sun.style.top=(58-Math.sin(p*Math.PI)*42)+'%';
+document.getElementById('scene').style.background=h<8?'linear-gradient(#f2b880,#f7d9a0 65%,#7d9b76)':h>17?'linear-gradient(#5b4a7a,#e88a5a 65%,#4d5f52)':'linear-gradient(#8fc7e8,#f7d9a0 65%,#7d9b76)';
+document.getElementById('sunText').textContent=T[lang].sun(h)}
+document.getElementById('sunRange').oninput=sunMove;
+const layouts={'1 BHK':[['Living',30,30,220,170],['Kitchen',270,30,220,120],['Bedroom',270,170,220,160],['Bath',30,220,220,110]],
+'2 BHK':[['Living',30,30,210,160],['Kitchen',260,30,230,110],['Bedroom 1',260,160,230,170],['Bedroom 2',30,210,210,120],['Balcony',30,335,460,18]],
+'3 BHK':[['Living + Dining',30,30,230,180],['Kitchen',280,30,210,110],['Bedroom 1',280,160,210,170],['Bedroom 2',30,230,140,100],['Bedroom 3',180,230,90,100]]};
+let cur='2 BHK';const tabs=document.getElementById('tabs');
+Object.keys(layouts).forEach(k=>{let btn=document.createElement('button');btn.textContent=k;btn.onclick=()=>{cur=k;plan()};tabs.appendChild(btn)});
+function plan(){[...tabs.children].forEach(e=>e.classList.toggle('active',e.textContent===cur));
+document.getElementById('planSvg').innerHTML=layouts[cur].map(r=>`<rect x="${r[1]}" y="${r[2]}" width="${r[3]}" height="${r[4]}" fill="#fff" stroke="#b08a45" stroke-width="3"/><text x="${r[1]+14}" y="${r[2]+30}" font-size="17" fill="#24344c">${r[0]}</text>`).join('');
+document.getElementById('planTitle').textContent=cur;document.getElementById('planText').textContent=T[lang].plans[cur]}
+function applyLang(){document.querySelectorAll('[data-en]').forEach(e=>e.textContent=e.dataset[lang]);document.getElementById('lang').textContent=lang==='en'?'हिन्दी':'English';document.documentElement.lang=lang==='en'?'en':'hi';render();plan()}
+document.getElementById('lang').onclick=()=>{lang=lang==='en'?'hi':'en';applyLang()};applyLang();
+</script></body></html>
